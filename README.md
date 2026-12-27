@@ -1,5 +1,10 @@
 # HAProxy Extra Versions
 
+[![VS Code Marketplace](https://vsmarketplacebadges.dev/version/Exymat.haproxy-extra-versions.svg)](https://marketplace.visualstudio.com/items?itemName=Exymat.haproxy-extra-versions)
+[![Open VSX](https://img.shields.io/open-vsx/v/Exymat/haproxy-extra-versions)](https://open-vsx.org/extension/Exymat/haproxy-extra-versions)
+[![CI](https://github.com/Exymat/haproxy-extra-versions/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Exymat/haproxy-extra-versions/actions/workflows/test.yml)
+[![License](https://img.shields.io/github/license/Exymat/haproxy-extra-versions)](LICENSE)
+
 Adds HAProxy releases outside the current LTS set to [HAProxy Language Support](https://marketplace.visualstudio.com/items?itemName=Exymat.haproxy-config): odd-numbered stable releases, the development branch, and end-of-life versions since 2.4.
 
 Use it to try the keywords and features of a new release, or to maintain an older one, without `unknown-keyword` errors from a schema that does not match.
