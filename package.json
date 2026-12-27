@@ -2,7 +2,7 @@
   "name": "haproxy-extra-versions",
   "displayName": "HAProxy Extra Versions",
   "description": "Adds HAProxy releases outside the current LTS set to HAProxy Language Support: odd stable releases, the development branch, and end-of-life versions since 2.4, with matching HAProxy Enterprise (HAPEE) editions.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "Exymat",
   "icon": "icon.png",
   "license": "MIT",
@@ -277,6 +277,78 @@
         "path": "./syntaxes/haproxy-3.3r1.tmLanguage.json"
       }
     ]
+  },
+  "configurationDefaults": {
+    "[haproxy-2.4]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-2.5]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-2.7]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-2.9]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-3.1]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-3.3]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-3.5]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-3.6-dev]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-2.4r1]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-2.5r1]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-2.7r1]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-2.9r1]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-3.1r1]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    },
+    "[haproxy-3.3r1]": {
+      "editor.maxTokenizationLineLength": 20000,
+      "editor.semanticHighlighting.enabled": true,
+      "files.eol": "\n"
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile && npm run sync:manifest -- --check",

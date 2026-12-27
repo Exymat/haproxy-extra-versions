@@ -21,7 +21,8 @@ interface PackManifest {
 }
 
 function isCoreApi(value: unknown): value is CoreApi {
-  return typeof (value as CoreApi | undefined)?.registerVersionPack === "function";
+  const api = value as (CoreApi & { apiVersion?: number }) | undefined;
+  return typeof api?.registerVersionPack === "function" && api.apiVersion === 1;
 }
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {

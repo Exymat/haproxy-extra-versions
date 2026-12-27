@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3
+
+- Regenerated Community and Enterprise schemas, language data and grammars for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev. Predefined ACLs such as `HTTP_1.0` resolve, `cache` and `resolvers` names are checked, and grammar `mode` values follow each schema.
+- Pack language IDs use the same editor defaults as HAProxy Language Support: tokenization line length, semantic highlighting, and LF line endings.
+- The pack stays registered while it remains installed. Activation requires pack API version 1 from HAProxy Language Support 0.26.0 or later.
+- Schema generation stops when a documentation or dkall input is missing.
+
 ## 0.1.2
 
 - Restored hover and completion for `log-format`, `log-format-sd`, `unique-id-format` and, where supported, `error-log-format` across HAProxy 2.4, 2.5, 2.7 and 2.9, including Enterprise. The editor now recognizes variables such as `%ci` and flags unknown names.

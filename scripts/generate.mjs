@@ -31,6 +31,14 @@ function build(id) {
   const base = id.replace(/r1$/, "");
   const doc = join(workspace, "haproxy_git", `haproxy-${base}`, "doc", "configuration.txt");
   const dkall = join(schemaPackage, `dkall-${base}.txt`);
+  if (!existsSync(doc)) {
+    console.error(`Missing documentation input: ${doc}`);
+    process.exit(1);
+  }
+  if (!existsSync(dkall)) {
+    console.error(`Missing dkall input: ${dkall}`);
+    process.exit(1);
+  }
   const outputs = [
     ...["--dkall", dkall],
     ...["--out", join(root, "schemas", `haproxy-${id}.schema.json`)],

@@ -893,6 +893,38 @@
         "signature": "HTTP"
       },
       {
+        "description": "req.ver 1.0                        match if HTTP request version is 1.0",
+        "docsUrl": "",
+        "examples": [],
+        "name": "HTTP_1.0",
+        "rulesets": [],
+        "signature": "HTTP_1.0"
+      },
+      {
+        "description": "req.ver 1.1                        match if HTTP request version is 1.1",
+        "docsUrl": "",
+        "examples": [],
+        "name": "HTTP_1.1",
+        "rulesets": [],
+        "signature": "HTTP_1.1"
+      },
+      {
+        "description": "req.ver 2.0                        match if HTTP request version is 2.0",
+        "docsUrl": "",
+        "examples": [],
+        "name": "HTTP_2.0",
+        "rulesets": [],
+        "signature": "HTTP_2.0"
+      },
+      {
+        "description": "req.ver 3.0                        match if HTTP request version is 3.0",
+        "docsUrl": "",
+        "examples": [],
+        "name": "HTTP_3.0",
+        "rulesets": [],
+        "signature": "HTTP_3.0"
+      },
+      {
         "description": "req.hdr_val(content-length) gt 0   match an existing content-length in the HTTP request",
         "docsUrl": "",
         "examples": [],
@@ -1761,6 +1793,7 @@
         "examples": [],
         "name": "capture",
         "rulesets": [
+          "tcp-request content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -1859,6 +1892,9 @@
         "name": "sc-add-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -1872,6 +1908,9 @@
         "name": "sc-inc-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -1885,6 +1924,9 @@
         "name": "sc-inc-gpc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -1898,6 +1940,9 @@
         "name": "sc-inc-gpc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -1911,6 +1956,9 @@
         "name": "sc-set-gpt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -1924,6 +1972,9 @@
         "name": "sc-set-gpt0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -1953,6 +2004,8 @@
         "examples": [],
         "name": "set-log-level",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -1999,6 +2052,9 @@
         "name": "set-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -2017,6 +2073,9 @@
         "name": "set-var-fmt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -2047,6 +2106,9 @@
         "name": "unset-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -2131,6 +2193,7 @@
         "examples": [],
         "name": "capture",
         "rulesets": [
+          "tcp-request content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -2204,6 +2267,7 @@
         ],
         "name": "do-resolve",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "do-resolve(<var>,<resolvers>,[ipv4,ipv6]) <expr>"
@@ -2739,6 +2803,9 @@
         "name": "reject",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request"
         ],
         "signature": "reject"
@@ -2853,6 +2920,9 @@
         "name": "sc-add-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -2866,6 +2936,9 @@
         "name": "sc-inc-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -2879,6 +2952,9 @@
         "name": "sc-inc-gpc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -2892,6 +2968,9 @@
         "name": "sc-inc-gpc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -2905,6 +2984,9 @@
         "name": "sc-set-gpt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -2918,6 +3000,9 @@
         "name": "sc-set-gpt0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -2930,6 +3015,8 @@
         "examples": [],
         "name": "send-spoe-group",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -2946,6 +3033,8 @@
         ],
         "name": "set-bandwidth-limit",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -2963,6 +3052,8 @@
         "name": "set-dst",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-dst <expr>"
@@ -2979,6 +3070,8 @@
         "name": "set-dst-port",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-dst-port <expr>"
@@ -3006,6 +3099,8 @@
         "examples": [],
         "name": "set-log-level",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3031,6 +3126,9 @@
         "name": "set-mark",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -3052,6 +3150,8 @@
         "examples": [],
         "name": "set-nice",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -3088,6 +3188,7 @@
         "examples": [],
         "name": "set-priority-class",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-priority-class <expr>"
@@ -3098,6 +3199,7 @@
         "examples": [],
         "name": "set-priority-offset",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-priority-offset <expr>"
@@ -3129,6 +3231,8 @@
         "name": "set-src",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-src <expr>"
@@ -3145,6 +3249,8 @@
         "name": "set-src-port",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-src-port <expr>"
@@ -3192,6 +3298,9 @@
         "name": "set-tos",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -3219,6 +3328,9 @@
         "name": "set-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3237,6 +3349,9 @@
         "name": "set-var-fmt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3250,6 +3365,9 @@
         "name": "silent-drop",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -3292,6 +3410,8 @@
         "name": "track-sc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -3304,6 +3424,8 @@
         "name": "track-sc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -3316,6 +3438,8 @@
         "name": "track-sc2",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -3333,6 +3457,9 @@
         "name": "unset-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3350,6 +3477,7 @@
         ],
         "name": "use-service",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "use-service <service-name>"
@@ -3449,6 +3577,7 @@
         "examples": [],
         "name": "capture",
         "rulesets": [
+          "tcp-request content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3585,6 +3714,9 @@
         "name": "sc-add-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3598,6 +3730,9 @@
         "name": "sc-inc-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3611,6 +3746,9 @@
         "name": "sc-inc-gpc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3624,6 +3762,9 @@
         "name": "sc-inc-gpc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3637,6 +3778,9 @@
         "name": "sc-set-gpt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3650,6 +3794,9 @@
         "name": "sc-set-gpt0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3662,6 +3809,8 @@
         "examples": [],
         "name": "send-spoe-group",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -3678,6 +3827,8 @@
         ],
         "name": "set-bandwidth-limit",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -3706,6 +3857,8 @@
         "examples": [],
         "name": "set-log-level",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3731,6 +3884,9 @@
         "name": "set-mark",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -3742,6 +3898,8 @@
         "examples": [],
         "name": "set-nice",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -3790,6 +3948,9 @@
         "name": "set-tos",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -3807,6 +3968,9 @@
         "name": "set-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3825,6 +3989,9 @@
         "name": "set-var-fmt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -3838,6 +4005,9 @@
         "name": "silent-drop",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -3870,6 +4040,8 @@
         "name": "track-sc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -3882,6 +4054,8 @@
         "name": "track-sc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -3894,6 +4068,8 @@
         "name": "track-sc2",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -3911,6 +4087,9 @@
         "name": "unset-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -4979,7 +5158,10 @@
         "examples": [],
         "name": "accept",
         "rulesets": [
-          "tcp-request connection"
+          "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content"
         ],
         "signature": "accept"
       },
@@ -5010,6 +5192,9 @@
         "name": "reject",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request"
         ],
         "signature": "reject"
@@ -5021,6 +5206,9 @@
         "name": "sc-add-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -5034,6 +5222,9 @@
         "name": "sc-inc-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -5047,6 +5238,9 @@
         "name": "sc-inc-gpc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -5060,6 +5254,9 @@
         "name": "sc-inc-gpc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -5073,6 +5270,9 @@
         "name": "sc-set-gpt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -5086,6 +5286,9 @@
         "name": "sc-set-gpt0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -5104,6 +5307,8 @@
         "name": "set-dst",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-dst <expr>"
@@ -5120,6 +5325,8 @@
         "name": "set-dst-port",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-dst-port <expr>"
@@ -5131,6 +5338,9 @@
         "name": "set-mark",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -5148,6 +5358,8 @@
         "name": "set-src",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-src <expr>"
@@ -5164,6 +5376,8 @@
         "name": "set-src-port",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-src-port <expr>"
@@ -5175,6 +5389,9 @@
         "name": "set-tos",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -5192,6 +5409,9 @@
         "name": "set-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -5210,6 +5430,9 @@
         "name": "set-var-fmt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -5223,6 +5446,9 @@
         "name": "silent-drop",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -5235,6 +5461,8 @@
         "name": "track-sc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -5247,6 +5475,8 @@
         "name": "track-sc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -5259,6 +5489,8 @@
         "name": "track-sc2",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -5276,6 +5508,9 @@
         "name": "unset-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -5717,7 +5952,7 @@
         "signature": "ltrim(chars)"
       },
       {
-        "description": "",
+        "description": "Search the input value from <map_file> using the <match_type> matching method, and return the associated value converted to the type <output_type>. If the input value cannot be found in the <map_file>, the converter returns the <default_value>. If the <default_value> is not set, the converter fails and acts as if no input value could be fetched. If the <match_type> is not set, it defaults to \"str\". Likewise, if the <output_type> is not set, it defaults to \"str\". For convenience, the \"map\" keyword is an alias for \"map_str\" and maps a string to another string.\n\nIt is important to avoid overlapping between the keys : IP addresses and strings are stored in trees, so the first of the finest match will be used. Other keys are stored in lists, so the first matching occurrence will be used.\n\nThe following array contains the list of all map functions available sorted by input type, match type and output type.\n\ninput type | match method | output type str | output type int | output type ip -----------+--------------+-----------------+-----------------+--------------- str      | str          | map_str         | map_str_int     | map_str_ip -----------+--------------+-----------------+-----------------+--------------- str      | beg          | map_beg         | map_beg_int     | map_end_ip -----------+--------------+-----------------+-----------------+--------------- str      | sub          | map_sub         | map_sub_int     | map_sub_ip -----------+--------------+-----------------+-----------------+--------------- str      | dir          | map_dir         | map_dir_int     | map_dir_ip -----------+--------------+-----------------+-----------------+--------------- str      | dom          | map_dom         | map_dom_int     | map_dom_ip -----------+--------------+-----------------+-----------------+--------------- str      | end          | map_end         | map_end_int     | map_end_ip -----------+--------------+-----------------+-----------------+--------------- str      | reg          | map_reg         | map_reg_int     | map_reg_ip -----------+--------------+-----------------+-----------------+--------------- str      | reg          | map_regm        | map_reg_int     | map_reg_ip -----------+--------------+-----------------+-----------------+--------------- int      | int          | map_int         | map_int_int     | map_int_ip -----------+--------------+-----------------+-----------------+--------------- ip       | ip           | map_ip          | map_ip_int      | map_ip_ip -----------+--------------+-----------------+-----------------+---------------\n\nThe special map called \"map_regm\" expect matching zone in the regular expression and modify the output replacing back reference (like \"\\1\") by the corresponding match text.\n\nThe file contains one key + value per line. Lines which start with '#' are ignored, just like empty lines. Leading tabs and spaces are stripped. The key is then the first \"word\" (series of non-space/tabs characters), and the value is what follows this series of space/tab till the end of the line excluding trailing spaces/tabs.",
         "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#map",
         "examples": [
           {
@@ -6191,6 +6426,9 @@
         "name": "set-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -6499,6 +6737,9 @@
         "name": "unset-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -11718,7 +11959,10 @@
         "examples": [],
         "name": "accept",
         "rulesets": [
-          "tcp-request connection"
+          "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content"
         ],
         "signature": "accept"
       },
@@ -11727,7 +11971,9 @@
         "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#4.4-attach-srv",
         "examples": [],
         "name": "attach-srv",
-        "rulesets": [],
+        "rulesets": [
+          "tcp-request session"
+        ],
         "signature": "attach-srv <srv> [name <expr>] [ EXPERIMENTAL ]"
       },
       {
@@ -11736,6 +11982,7 @@
         "examples": [],
         "name": "capture",
         "rulesets": [
+          "tcp-request content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -11747,7 +11994,9 @@
         "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#4.4-close",
         "examples": [],
         "name": "close",
-        "rulesets": [],
+        "rulesets": [
+          "tcp-response content"
+        ],
         "signature": "close"
       },
       {
@@ -11761,6 +12010,7 @@
         ],
         "name": "do-resolve",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "do-resolve(<var>,<resolvers>,[ipv4,ipv6]) <expr>"
@@ -11828,6 +12078,9 @@
         "name": "reject",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request"
         ],
         "signature": "reject"
@@ -11839,6 +12092,9 @@
         "name": "sc-add-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -11852,6 +12108,9 @@
         "name": "sc-inc-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -11865,6 +12124,9 @@
         "name": "sc-inc-gpc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -11878,6 +12140,9 @@
         "name": "sc-inc-gpc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -11891,6 +12156,9 @@
         "name": "sc-set-gpt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -11904,6 +12172,9 @@
         "name": "sc-set-gpt0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -11916,6 +12187,8 @@
         "examples": [],
         "name": "send-spoe-group",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -11932,6 +12205,8 @@
         ],
         "name": "set-bandwidth-limit",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -11949,6 +12224,8 @@
         "name": "set-dst",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-dst <expr>"
@@ -11965,6 +12242,8 @@
         "name": "set-dst-port",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-dst-port <expr>"
@@ -11975,6 +12254,8 @@
         "examples": [],
         "name": "set-log-level",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -11988,6 +12269,9 @@
         "name": "set-mark",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -11999,6 +12283,8 @@
         "examples": [],
         "name": "set-nice",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -12010,6 +12296,7 @@
         "examples": [],
         "name": "set-priority-class",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-priority-class <expr>"
@@ -12020,6 +12307,7 @@
         "examples": [],
         "name": "set-priority-offset",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-priority-offset <expr>"
@@ -12036,6 +12324,8 @@
         "name": "set-src",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-src <expr>"
@@ -12052,6 +12342,8 @@
         "name": "set-src-port",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-src-port <expr>"
@@ -12063,6 +12355,9 @@
         "name": "set-tos",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -12080,6 +12375,9 @@
         "name": "set-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12098,6 +12396,9 @@
         "name": "set-var-fmt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12111,6 +12412,9 @@
         "name": "silent-drop",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -12121,7 +12425,19 @@
         "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#4.4-switch-mode%20http",
         "examples": [],
         "name": "switch-mode",
-        "rulesets": [],
+        "rulesets": [
+          "tcp-request content"
+        ],
+        "signature": "switch-mode http [ proto <name> ]"
+      },
+      {
+        "description": "This action is used to perform a connection upgrade. Only HTTP upgrades are supported for now. The protocol may optionally be specified. This action is only available for a proxy with the frontend capability. The connection upgrade is immediately performed, following \"tcp-request content\" rules are not evaluated. This upgrade method should be preferred to the implicit one consisting to rely on the backend mode. When used, it is possible to set HTTP directives in a frontend without any warning. These directives will be conditionally evaluated if the HTTP upgrade is performed. However, an HTTP backend must still be selected. It remains unsupported to route an HTTP connection (upgraded or not) to a TCP server.\n\nSee section 4 about Proxies for more details on HTTP upgrades.",
+        "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#4.4-switch-mode%20http",
+        "examples": [],
+        "name": "switch-mode http",
+        "rulesets": [
+          "tcp-request content"
+        ],
         "signature": "switch-mode http [ proto <name> ]"
       },
       {
@@ -12131,6 +12447,8 @@
         "name": "track-sc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -12143,6 +12461,8 @@
         "name": "track-sc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -12155,6 +12475,8 @@
         "name": "track-sc2",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -12172,6 +12494,9 @@
         "name": "unset-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12189,6 +12514,7 @@
         ],
         "name": "use-service",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "use-service <service-name>"
@@ -12201,7 +12527,10 @@
         "examples": [],
         "name": "accept",
         "rulesets": [
-          "tcp-request connection"
+          "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content"
         ],
         "signature": "accept"
       },
@@ -12271,11 +12600,22 @@
         "examples": [],
         "name": "capture",
         "rulesets": [
+          "tcp-request content",
           "http-request",
           "http-response",
           "http-after-response"
         ],
         "signature": "capture <sample> [ len <length> | id <id> ]"
+      },
+      {
+        "description": "This is used to immediately close the connection with the server. No further \"tcp-response content\" rules are evaluated. The main purpose of this action is to force a connection to be finished between a client and a server after an exchange when the application protocol expects some long time outs to elapse first. The goal is to eliminate idle connections which take significant resources on servers with certain protocols.",
+        "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#4.4-close",
+        "examples": [],
+        "name": "close",
+        "rulesets": [
+          "tcp-response content"
+        ],
+        "signature": "close"
       },
       {
         "description": "This is used to delete an entry from an ACL. The ACL must be loaded from a file (even a dummy empty file). The file name of the ACL to be updated is passed between parentheses. It takes one argument: <key fmt>, which follows log-format rules, to collect content of the entry to delete. It is the equivalent of the \"del acl\" command from the stats socket, but can be triggered by an HTTP request or response.",
@@ -12344,6 +12684,7 @@
         ],
         "name": "do-resolve",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "do-resolve(<var>,<resolvers>,[ipv4,ipv6]) <expr>"
@@ -12439,6 +12780,9 @@
         "name": "reject",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request"
         ],
         "signature": "reject"
@@ -12553,6 +12897,9 @@
         "name": "sc-add-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12566,6 +12913,9 @@
         "name": "sc-inc-gpc",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12579,6 +12929,9 @@
         "name": "sc-inc-gpc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12592,6 +12945,9 @@
         "name": "sc-inc-gpc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12605,6 +12961,9 @@
         "name": "sc-set-gpt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12618,6 +12977,9 @@
         "name": "sc-set-gpt0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12630,6 +12992,8 @@
         "examples": [],
         "name": "send-spoe-group",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -12646,6 +13010,8 @@
         ],
         "name": "set-bandwidth-limit",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -12663,6 +13029,8 @@
         "name": "set-dst",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-dst <expr>"
@@ -12679,6 +13047,8 @@
         "name": "set-dst-port",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-dst-port <expr>"
@@ -12706,6 +13076,8 @@
         "examples": [],
         "name": "set-log-level",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12731,6 +13103,9 @@
         "name": "set-mark",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -12752,6 +13127,8 @@
         "examples": [],
         "name": "set-nice",
         "rulesets": [
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -12788,6 +13165,7 @@
         "examples": [],
         "name": "set-priority-class",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-priority-class <expr>"
@@ -12798,6 +13176,7 @@
         "examples": [],
         "name": "set-priority-offset",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-priority-offset <expr>"
@@ -12829,6 +13208,8 @@
         "name": "set-src",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-src <expr>"
@@ -12845,6 +13226,8 @@
         "name": "set-src-port",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request"
         ],
         "signature": "set-src-port <expr>"
@@ -12876,6 +13259,9 @@
         "name": "set-tos",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -12903,6 +13289,9 @@
         "name": "set-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12921,6 +13310,9 @@
         "name": "set-var-fmt",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -12934,6 +13326,9 @@
         "name": "silent-drop",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response"
         ],
@@ -12968,6 +13363,8 @@
         "name": "track-sc0",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -12980,6 +13377,8 @@
         "name": "track-sc1",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -12992,6 +13391,8 @@
         "name": "track-sc2",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
           "http-request",
           "http-response"
         ],
@@ -13009,6 +13410,9 @@
         "name": "unset-var",
         "rulesets": [
           "tcp-request connection",
+          "tcp-request session",
+          "tcp-request content",
+          "tcp-response content",
           "http-request",
           "http-response",
           "http-after-response"
@@ -13026,6 +13430,7 @@
         ],
         "name": "use-service",
         "rulesets": [
+          "tcp-request content",
           "http-request"
         ],
         "signature": "use-service <service-name>"
@@ -36155,151 +36560,6 @@
           ],
           "signatures": [
             "warn-blocked-traffic-after <time>"
-          ]
-        }
-      ]
-    },
-    "wurfl-cache-size": {
-      "arguments": [],
-      "description": "Sets the WURFL Useragent cache size. For faster lookups, already processed user agents are kept in a LRU cache : - \"0\"     : no cache is used. - <size>  : size of lru cache in elements.\n\nPlease note that this option is only available when HAProxy has been compiled with USE_WURFL=1.",
-      "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#3.1-wurfl-cache-size",
-      "examples": [],
-      "name": "wurfl-cache-size",
-      "sections": [
-        "global"
-      ],
-      "signatures": [
-        "wurfl-cache-size <size>"
-      ],
-      "variants": [
-        {
-          "arguments": [],
-          "chapter": "3.1",
-          "contexts": [],
-          "description": "Sets the WURFL Useragent cache size. For faster lookups, already processed user agents are kept in a LRU cache : - \"0\"     : no cache is used. - <size>  : size of lru cache in elements.\n\nPlease note that this option is only available when HAProxy has been compiled with USE_WURFL=1.",
-          "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#3.1-wurfl-cache-size",
-          "examples": [],
-          "sections": [
-            "global"
-          ],
-          "signatures": [
-            "wurfl-cache-size <size>"
-          ]
-        }
-      ]
-    },
-    "wurfl-data-file": {
-      "arguments": [],
-      "description": "The path of the WURFL data file to provide device detection services. The file should be accessible by HAProxy with relevant permissions.\n\nPlease note that this option is only available when HAProxy has been compiled with USE_WURFL=1.",
-      "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#3.1-wurfl-data-file",
-      "examples": [],
-      "name": "wurfl-data-file",
-      "sections": [
-        "global"
-      ],
-      "signatures": [
-        "wurfl-data-file <file path>"
-      ],
-      "variants": [
-        {
-          "arguments": [],
-          "chapter": "3.1",
-          "contexts": [],
-          "description": "The path of the WURFL data file to provide device detection services. The file should be accessible by HAProxy with relevant permissions.\n\nPlease note that this option is only available when HAProxy has been compiled with USE_WURFL=1.",
-          "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#3.1-wurfl-data-file",
-          "examples": [],
-          "sections": [
-            "global"
-          ],
-          "signatures": [
-            "wurfl-data-file <file path>"
-          ]
-        }
-      ]
-    },
-    "wurfl-information-list": {
-      "arguments": [],
-      "description": "A space-delimited list of WURFL capabilities, virtual capabilities, property names we plan to use in injected headers. A full list of capability and virtual capability names is available on the Scientiamobile website :\n\nhttps://www.scientiamobile.com/wurflCapability\n\nValid WURFL properties are: - wurfl_id                    Contains the device ID of the matched device.\n\n- wurfl_root_id               Contains the device root ID of the matched device.\n\n- wurfl_isdevroot             Tells if the matched device is a root device. Possible values are \"TRUE\" or \"FALSE\".\n\n- wurfl_useragent             The original useragent coming with this particular web request.\n\n- wurfl_api_version           Contains a string representing the currently used Libwurfl API version.\n\n- wurfl_info                  A string containing information on the parsed wurfl.xml and its full path.\n\n- wurfl_last_load_time        Contains the UNIX timestamp of the last time WURFL has been loaded successfully.\n\n- wurfl_normalized_useragent  The normalized useragent.\n\nPlease note that this option is only available when HAProxy has been compiled with USE_WURFL=1.",
-      "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#3.1-wurfl-information-list",
-      "examples": [],
-      "name": "wurfl-information-list",
-      "sections": [
-        "global"
-      ],
-      "signatures": [
-        "wurfl-information-list [<capability>]*"
-      ],
-      "variants": [
-        {
-          "arguments": [],
-          "chapter": "3.1",
-          "contexts": [],
-          "description": "A space-delimited list of WURFL capabilities, virtual capabilities, property names we plan to use in injected headers. A full list of capability and virtual capability names is available on the Scientiamobile website :\n\nhttps://www.scientiamobile.com/wurflCapability\n\nValid WURFL properties are: - wurfl_id                    Contains the device ID of the matched device.\n\n- wurfl_root_id               Contains the device root ID of the matched device.\n\n- wurfl_isdevroot             Tells if the matched device is a root device. Possible values are \"TRUE\" or \"FALSE\".\n\n- wurfl_useragent             The original useragent coming with this particular web request.\n\n- wurfl_api_version           Contains a string representing the currently used Libwurfl API version.\n\n- wurfl_info                  A string containing information on the parsed wurfl.xml and its full path.\n\n- wurfl_last_load_time        Contains the UNIX timestamp of the last time WURFL has been loaded successfully.\n\n- wurfl_normalized_useragent  The normalized useragent.\n\nPlease note that this option is only available when HAProxy has been compiled with USE_WURFL=1.",
-          "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#3.1-wurfl-information-list",
-          "examples": [],
-          "sections": [
-            "global"
-          ],
-          "signatures": [
-            "wurfl-information-list [<capability>]*"
-          ]
-        }
-      ]
-    },
-    "wurfl-information-list-separator": {
-      "arguments": [],
-      "description": "A char that will be used to separate values in a response header containing WURFL results. If not set that a comma (',') will be used by default.\n\nPlease note that this option is only available when HAProxy has been compiled with USE_WURFL=1.",
-      "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#3.1-wurfl-information-list-separator",
-      "examples": [],
-      "name": "wurfl-information-list-separator",
-      "sections": [
-        "global"
-      ],
-      "signatures": [
-        "wurfl-information-list-separator <char>"
-      ],
-      "variants": [
-        {
-          "arguments": [],
-          "chapter": "3.1",
-          "contexts": [],
-          "description": "A char that will be used to separate values in a response header containing WURFL results. If not set that a comma (',') will be used by default.\n\nPlease note that this option is only available when HAProxy has been compiled with USE_WURFL=1.",
-          "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#3.1-wurfl-information-list-separator",
-          "examples": [],
-          "sections": [
-            "global"
-          ],
-          "signatures": [
-            "wurfl-information-list-separator <char>"
-          ]
-        }
-      ]
-    },
-    "wurfl-patch-file": {
-      "arguments": [],
-      "description": "A list of WURFL patch file paths. Note that patches are loaded during startup thus before the chroot.\n\nPlease note that this option is only available when HAProxy has been compiled with USE_WURFL=1.",
-      "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#3.1-wurfl-patch-file",
-      "examples": [],
-      "name": "wurfl-patch-file",
-      "sections": [
-        "global"
-      ],
-      "signatures": [
-        "wurfl-patch-file [<file path>]"
-      ],
-      "variants": [
-        {
-          "arguments": [],
-          "chapter": "3.1",
-          "contexts": [],
-          "description": "A list of WURFL patch file paths. Note that patches are loaded during startup thus before the chroot.\n\nPlease note that this option is only available when HAProxy has been compiled with USE_WURFL=1.",
-          "docsUrl": "https://docs.haproxy.org/2.9/configuration.html#3.1-wurfl-patch-file",
-          "examples": [],
-          "sections": [
-            "global"
-          ],
-          "signatures": [
-            "wurfl-patch-file [<file path>]"
           ]
         }
       ]
