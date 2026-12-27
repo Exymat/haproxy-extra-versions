@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { readManifest, root } from "./lib/pack.mjs";
+import { resolveVscodeTestVersion } from "./lib/vscode-test-version.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
 
@@ -42,7 +43,12 @@ export function syncedManifest(manifest) {
 function main() {
   const path = join(root, "package.json");
   const current = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
-  const synced = `${JSON.stringify(syncedManifest(readManifest()), null, 2)}\n`;
+  const manifest = readManifest();
+  const minimum = resolveVscodeTestVersion(root, { HAPROXY_VSCODE_VERSION: "minimum" });
+  if (manifest.devDependencies["@types/vscode"] !== minimum) {
+    throw new Error("@types/vscode must be pinned to the minimum version in engines.vscode");
+  }
+  const synced = `${JSON.stringify(syncedManifest(manifest), null, 2)}\n`;
   if (current === synced) {
     console.log("package.json matches the generated artifacts");
     return;

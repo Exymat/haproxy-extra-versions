@@ -59,12 +59,30 @@ jobs:
       - run: npm run compile && npm run verify:package
       - run: xvfb-run -a npm run test:host
       - run: xvfb-run -a npm run test:host:vsix
-      - run: xvfb-run -a npm run test:host
-        env:
-          HAPROXY_VSCODE_VERSION: minimum
-      - run: xvfb-run -a npm run test:host:vsix
-        env:
-          HAPROXY_VSCODE_VERSION: minimum
       - name: Check the published core independently of release validation
         if: github.event_name == 'schedule'
         run: xvfb-run -a npm run test:host:vsix -- --published-core
+
+  minimum:
+    name: Host tests (minimum VS Code)
+    runs-on: ubuntu-latest
+    env:
+      HAPROXY_VSCODE_VERSION: minimum
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: haproxy-extra-versions
+      # The original API v1 baseline requires VS Code 1.128. Pin its 1.85-compatible build here.
+      - uses: actions/checkout@v7
+        with:
+          repository: Exymat/haproxy-vscode
+          ref: 10d88090d2d105d5a69200a1ee5168384748ea75
+          path: haproxy-vscode
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm ci
+        working-directory: haproxy-vscode
+      - run: xvfb-run -a npm run test:host
+      - run: xvfb-run -a npm run test:host:vsix

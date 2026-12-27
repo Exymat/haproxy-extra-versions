@@ -28,6 +28,8 @@ The LTS versions 2.6, 2.8, 3.0, 3.2, and 3.4 come with HAProxy Language Support 
 
 ## Usage
 
+Requires VS Code 1.85 or later and a compatible build of HAProxy Language Support.
+
 Install this extension. VS Code installs HAProxy Language Support with it. Then pick a version in one of these ways:
 
 - Click the HAProxy version in the status bar, or run **HAProxy: Select Version**.
@@ -79,6 +81,8 @@ To add a version, add it to `haproxy_schema/versions.py` in haproxy-schema and t
 ### Releasing
 
 Releases work as in haproxy-vscode. Update `CHANGELOG.md`, set the new `version` in `package.json`, and push the commit to `main`. The **Tag release** workflow then tests it, packages one VSIX, tags the commit, and publishes that VSIX to the Visual Studio Marketplace and Open VSX.
+
+The minimum-editor job tests both source and installed packages with the core build that added VS Code 1.85 support.
 
 The release checks build HAProxy Language Support from a pinned 0.26.0 commit, the first release with version pack API 1. The final smoke test installs that build and the exact candidate VSIX in an isolated profile. Marketplace approval of the next core release can proceed in parallel. VS Code still installs HAProxy Language Support as a runtime dependency.
 
