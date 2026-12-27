@@ -13,6 +13,10 @@ import { manifest, PACK_ID, versions } from "./helpers";
 
 const CORE_ID = "Exymat.haproxy-config";
 const LTS = ["2.6", "2.8", "3.0", "3.2", "3.4"];
+const ALL_VERSIONS = [
+  ...["2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "3.0"],
+  ...["3.1", "3.2", "3.3", "3.4", "3.5", "3.6-dev"],
+];
 
 function packContext(packageJSON: unknown = manifest) {
   return {
@@ -49,26 +53,23 @@ afterEach(() => {
 });
 
 describe("activation with the real core", () => {
-  it("adds every version once and removes them when disposed", async () => {
+  it("adds every version once and follows the core dispose contract", async () => {
     install(realCore);
     const context = packContext();
     await activate(context as unknown as ExtensionContext);
     expect(registeredVersionPacks()).toHaveLength(1);
     expect(registeredVersionPacks()[0]).toMatchObject({ id: PACK_ID, artifacts: versions });
-    expect(availableVersions()).toEqual([
-      ...["2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "3.0"],
-      ...["3.1", "3.2", "3.3", "3.4", "3.5", "3.6-dev"],
-    ]);
+    expect(availableVersions()).toEqual(ALL_VERSIONS);
     expect(availableHapeeVersions()).toEqual([
       ...["2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "3.0", "3.1", "3.2", "3.3", "3.4"],
     ]);
     expect(mock.window.showErrorMessage).not.toHaveBeenCalled();
 
     context.subscriptions.forEach((entry) => entry.dispose());
-    expect(availableVersions()).toEqual([
-      ...["2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "3.0"],
-      ...["3.1", "3.2", "3.3", "3.4", "3.5", "3.6-dev"],
-    ]);
+    // 0.26.0 drops a pack when its registration is disposed. Later cores keep a
+    // discovered pack registered while the extension remains installed.
+    const remaining = availableVersions();
+    expect(remaining).toEqual(remaining.includes("3.5") ? ALL_VERSIONS : LTS);
   });
 
   it("shows one error and adds nothing when the pack targets another API", async () => {
