@@ -2,7 +2,16 @@ name: Test
 
 on:
   workflow_dispatch:
+    inputs:
+      core_head:
+        description: Test against the latest core source instead of the API baseline
+        type: boolean
+        default: true
   workflow_call:
+    outputs:
+      core_sha:
+        description: Core commit used for the API compatibility tests
+        value: ${{ jobs.test.outputs.core_sha }}
   push:
   pull_request:
   schedule:
@@ -20,12 +29,17 @@ defaults:
 jobs:
   test:
     runs-on: ubuntu-latest
+    outputs:
+      core_sha: ${{ steps.core.outputs.commit }}
     steps:
       - uses: actions/checkout@v7
         with:
           path: haproxy-extra-versions
+      # API v1 baseline (0.26.0). Scheduled and manual runs track core development separately.
       - uses: actions/checkout@v7
+        id: core
         with:
+          ref: ${{ (github.event_name == 'schedule' || inputs.core_head) && 'main' || '9cac895765a6202c86f8e72da3b7c5c7dbcbeaea' }}
           repository: Exymat/haproxy-vscode
           path: haproxy-vscode
       - uses: actions/setup-node@v7
@@ -39,6 +53,9 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run test:coverage
+      - name: Check editor regressions against the latest core
+        if: github.event_name == 'schedule' || inputs.core_head
+        run: npm run test:compat
       - run: npm run compile && npm run verify:package
       - run: xvfb-run -a npm run test:host
       - run: xvfb-run -a npm run test:host:vsix
@@ -48,3 +65,6 @@ jobs:
       - run: xvfb-run -a npm run test:host:vsix
         env:
           HAPROXY_VSCODE_VERSION: minimum
+      - name: Check the published core independently of release validation
+        if: github.event_name == 'schedule'
+        run: xvfb-run -a npm run test:host:vsix -- --published-core

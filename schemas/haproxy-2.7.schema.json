@@ -42740,9 +42740,29 @@
   },
   "logformat_slots": [
     {
+      "directive": "error-log-format",
+      "kind": "line_tail",
+      "skip": 0
+    },
+    {
+      "directive": "log-format",
+      "kind": "line_tail",
+      "skip": 0
+    },
+    {
+      "directive": "log-format-sd",
+      "kind": "line_tail",
+      "skip": 0
+    },
+    {
       "directive": "set-var-fmt",
       "kind": "line_tail",
       "skip": 1
+    },
+    {
+      "directive": "unique-id-format",
+      "kind": "line_tail",
+      "skip": 0
     },
     {
       "kind": "prefix",
