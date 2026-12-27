@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Smaller extension icon, to fit the Visual Studio Marketplace size limit.
+
 ## 0.1.0
 
 First release.
