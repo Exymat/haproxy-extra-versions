@@ -1,0 +1,215 @@
+name: Tag release
+
+# Same process as haproxy-vscode: pushing a new package.json version to main tests, packages,
+# tags, and publishes it. Both stores use trusted publishing, so no token is stored.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "package.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tag-release
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    name: Detect package version change
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      changed: ${{ steps.version.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Detect package version change
+        id: version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Manual run for $version"
+            exit 0
+          fi
+
+          if [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          previous="$(git show "${BEFORE_SHA}:package.json" | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
+          if [ "$version" = "$previous" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "package.json changed, but version is still $version"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Version changed from $previous to $version"
+          fi
+
+  candidate:
+    name: Test candidate SHA
+    needs: detect
+    if: needs.detect.outputs.changed == 'true'
+    uses: ./.github/workflows/test.yml
+
+  package:
+    name: Build candidate VSIX
+    needs: [detect, candidate]
+    if: needs.detect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    env:
+      VSIX: haproxy-extra-versions-${{ needs.detect.outputs.version }}.vsix
+      VERSION: ${{ needs.detect.outputs.version }}
+    outputs:
+      digest: ${{ steps.meta.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          ref: ${{ github.sha }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Refuse a later SHA for an existing version tag
+        run: node scripts/tag-release.mjs --dry-run --require-head
+
+      - name: Detect partial-publish retry
+        id: retry
+        run: |
+          if git rev-parse --verify "refs/tags/${VERSION}" >/dev/null 2>&1; then
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "retry=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Reuse retained candidate VSIX
+        if: steps.retry.outputs.retry == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/reuse-candidate-vsix.mjs "$VERSION" "$GITHUB_SHA"
+
+      - name: Package extension
+        if: steps.retry.outputs.retry != 'true'
+        run: |
+          npx @vscode/vsce package --no-dependencies --out "$VSIX"
+          printf 'source=%s\nsha256=%s\n' "$GITHUB_SHA" "$(sha256sum "$VSIX" | awk '{print $1}')" > release-artifact.txt
+
+      - name: Record artifact digest
+        id: meta
+        run: echo "digest=$(awk -F= '/^sha256=/{print $2}' release-artifact.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Verify archive inventory
+        run: npm run verify:package -- "$VSIX"
+
+      - name: Upload candidate VSIX
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-vsix
+          path: |
+            ${{ env.VSIX }}
+            release-artifact.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  smoke:
+    # Installs what users will get. It fails until the published core supports this pack.
+    name: Smoke-test candidate VSIX with the published core
+    needs: [detect, package]
+    if: needs.detect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    env:
+      VSIX: haproxy-extra-versions-${{ needs.detect.outputs.version }}.vsix
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download candidate VSIX
+        uses: actions/download-artifact@v7
+        with:
+          name: candidate-vsix
+
+      - name: Verify retained digest
+        run: echo "${{ needs.package.outputs.digest }}  $VSIX" | sha256sum --check --strict
+
+      - name: Install both extensions and run host tests
+        env:
+          HAPROXY_PACK_VSIX: ${{ env.VSIX }}
+        run: xvfb-run -a npm run test:host:vsix -- --published-core
+
+  # scripts/reuse-candidate-vsix.mjs looks up this job and its tag step by name.
+  release:
+    name: Tag and publish
+    needs: [detect, candidate, package, smoke]
+    if: needs.detect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      VSIX: haproxy-extra-versions-${{ needs.detect.outputs.version }}.vsix
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          ref: ${{ github.sha }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Download candidate VSIX
+        uses: actions/download-artifact@v7
+        with:
+          name: candidate-vsix
+
+      - name: Verify retained digest and source commit
+        run: |
+          echo "${{ needs.package.outputs.digest }}  $VSIX" | sha256sum --check --strict
+          grep -qx "source=$GITHUB_SHA" release-artifact.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Create tag when package version changes
+        run: node scripts/tag-release.mjs --push --require-head
+
+      - name: Publish to Visual Studio Marketplace
+        run: npx --yes @vscode/vsce publish --oidc --packagePath "$VSIX" --skip-duplicate
+
+      - name: Publish to Open VSX
+        run: npx --yes ovsx publish "$VSIX" --trusted-publishing --skip-duplicate

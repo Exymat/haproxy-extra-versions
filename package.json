@@ -1,0 +1,319 @@
+{
+  "name": "haproxy-extra-versions",
+  "displayName": "HAProxy Extra Versions",
+  "description": "Adds HAProxy releases outside the current LTS set to HAProxy Language Support: odd stable releases, the development branch, and end-of-life versions since 2.4, with matching HAProxy Enterprise (HAPEE) editions.",
+  "version": "0.1.0",
+  "publisher": "Exymat",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "haproxy",
+    "hapee",
+    "haproxy enterprise",
+    "load balancer",
+    "cfg",
+    "configuration",
+    "eol",
+    "development"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Exymat/haproxy-extra-versions.git"
+  },
+  "homepage": "https://www.exymat.net",
+  "bugs": {
+    "url": "https://github.com/Exymat/haproxy-extra-versions/issues"
+  },
+  "author": {
+    "name": "Exymat",
+    "url": "https://github.com/Exymat"
+  },
+  "engines": {
+    "node": ">=24",
+    "vscode": "^1.128.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "extensionDependencies": [
+    "Exymat.haproxy-config"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "galleryBanner": {
+    "color": "#300103",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "haproxyVersionPack": {
+    "apiVersion": 1,
+    "versions": [
+      "2.4",
+      "2.5",
+      "2.7",
+      "2.9",
+      "3.1",
+      "3.3",
+      "3.5",
+      "3.6-dev",
+      "2.4r1",
+      "2.5r1",
+      "2.7r1",
+      "2.9r1",
+      "3.1r1",
+      "3.3r1"
+    ],
+    "sections": [
+      "acme",
+      "backend",
+      "botmgmt-profile",
+      "cache",
+      "captcha",
+      "crt-list",
+      "crt-store",
+      "defaults",
+      "fcgi-app",
+      "frontend",
+      "global",
+      "healthcheck",
+      "http-errors",
+      "http-hardening",
+      "listen",
+      "log-forward",
+      "log-profile",
+      "mailers",
+      "oidc-sso",
+      "peers",
+      "program",
+      "resolvers",
+      "rhi-bgp",
+      "ring",
+      "traces",
+      "udp-lb",
+      "userlist",
+      "waf-global",
+      "waf-profile"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "haproxy-2.4",
+        "aliases": [
+          "HAProxy 2.4"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-2.5",
+        "aliases": [
+          "HAProxy 2.5"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-2.7",
+        "aliases": [
+          "HAProxy 2.7"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-2.9",
+        "aliases": [
+          "HAProxy 2.9"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-3.1",
+        "aliases": [
+          "HAProxy 3.1"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-3.3",
+        "aliases": [
+          "HAProxy 3.3"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-3.5",
+        "aliases": [
+          "HAProxy 3.5"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-3.6-dev",
+        "aliases": [
+          "HAProxy 3.6-dev"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-2.4r1",
+        "aliases": [
+          "HAProxy 2.4 HAPEE"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-2.5r1",
+        "aliases": [
+          "HAProxy 2.5 HAPEE"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-2.7r1",
+        "aliases": [
+          "HAProxy 2.7 HAPEE"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-2.9r1",
+        "aliases": [
+          "HAProxy 2.9 HAPEE"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-3.1r1",
+        "aliases": [
+          "HAProxy 3.1 HAPEE"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "haproxy-3.3r1",
+        "aliases": [
+          "HAProxy 3.3 HAPEE"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "haproxy-2.4",
+        "scopeName": "source.haproxy.2.4",
+        "path": "./syntaxes/haproxy-2.4.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-2.5",
+        "scopeName": "source.haproxy.2.5",
+        "path": "./syntaxes/haproxy-2.5.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-2.7",
+        "scopeName": "source.haproxy.2.7",
+        "path": "./syntaxes/haproxy-2.7.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-2.9",
+        "scopeName": "source.haproxy.2.9",
+        "path": "./syntaxes/haproxy-2.9.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-3.1",
+        "scopeName": "source.haproxy.3.1",
+        "path": "./syntaxes/haproxy-3.1.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-3.3",
+        "scopeName": "source.haproxy.3.3",
+        "path": "./syntaxes/haproxy-3.3.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-3.5",
+        "scopeName": "source.haproxy.3.5",
+        "path": "./syntaxes/haproxy-3.5.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-3.6-dev",
+        "scopeName": "source.haproxy.3.6-dev",
+        "path": "./syntaxes/haproxy-3.6-dev.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-2.4r1",
+        "scopeName": "source.haproxy.2.4.r1",
+        "path": "./syntaxes/haproxy-2.4r1.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-2.5r1",
+        "scopeName": "source.haproxy.2.5.r1",
+        "path": "./syntaxes/haproxy-2.5r1.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-2.7r1",
+        "scopeName": "source.haproxy.2.7.r1",
+        "path": "./syntaxes/haproxy-2.7r1.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-2.9r1",
+        "scopeName": "source.haproxy.2.9.r1",
+        "path": "./syntaxes/haproxy-2.9r1.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-3.1r1",
+        "scopeName": "source.haproxy.3.1.r1",
+        "path": "./syntaxes/haproxy-3.1r1.tmLanguage.json"
+      },
+      {
+        "language": "haproxy-3.3r1",
+        "scopeName": "source.haproxy.3.3.r1",
+        "path": "./syntaxes/haproxy-3.3r1.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile && npm run sync:manifest -- --check",
+    "package": "vsce package",
+    "compile": "node scripts/bundle.mjs",
+    "typecheck": "tsc -p ./ && tsc -p tsconfig.host.json --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "generate": "node scripts/generate.mjs",
+    "sync:manifest": "node scripts/sync-manifest.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "test": "npm run test:unit && npm run test:host",
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "compile:host": "npm run compile && tsc -p tsconfig.host.json",
+    "test:host": "npm run compile:host && node scripts/run-host-tests.mjs",
+    "test:host:vsix": "npm run compile:host && node scripts/run-host-tests.mjs --vsix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.128.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "mocha": "^12.0.3",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.0.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  }
+}

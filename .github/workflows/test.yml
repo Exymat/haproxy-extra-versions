@@ -1,0 +1,44 @@
+name: Test
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+  pull_request:
+  schedule:
+    # Catches changes in the core extension that break this pack.
+    - cron: "0 5 * * 1"
+
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: haproxy-extra-versions
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: haproxy-extra-versions
+      - uses: actions/checkout@v7
+        with:
+          repository: Exymat/haproxy-vscode
+          path: haproxy-vscode
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm ci
+        working-directory: haproxy-vscode
+      - run: npm run sync:manifest -- --check
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:coverage
+      - run: npm run compile && npm run verify:package
+      - run: xvfb-run -a npm run test:host
+      - run: xvfb-run -a npm run test:host:vsix

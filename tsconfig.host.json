@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "module": "node20",
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "types": ["node", "mocha"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "outDir": "out/host",
+    "rootDir": "test/host"
+  },
+  "include": ["test/host/**/*.ts"]
+}

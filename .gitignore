@@ -1,0 +1,8 @@
+node_modules/
+out/
+coverage/
+syntaxes/tmlanguage.schema.json
+.vscode-test/
+*.vsix
+.DS_Store
+Thumbs.db

@@ -1,0 +1,81 @@
+# HAProxy Extra Versions
+
+Adds HAProxy releases outside the current LTS set to [HAProxy Language Support](https://marketplace.visualstudio.com/items?itemName=Exymat.haproxy-config): odd-numbered stable releases, the development branch, and end-of-life versions since 2.4.
+
+Use it to try the keywords and features of a new release, or to maintain an older one, without `unknown-keyword` errors from a schema that does not match.
+
+## Versions
+
+| HAProxy | Kind            | Built from | HAProxy Enterprise |
+| ------- | --------------- | ---------- | ------------------ |
+| 2.4     | End-of-life LTS | 2.4.36     | 2.4r1              |
+| 2.5     | End of life     | 2.5.14     | 2.5r1              |
+| 2.7     | End of life     | 2.7.12     | 2.7r1              |
+| 2.9     | End of life     | 2.9.15     | 2.9r1              |
+| 3.1     | End of life     | 3.1.17     | 3.1r1              |
+| 3.3     | Stable          | 3.3.21     | 3.3r1              |
+| 3.5     | Stable          | 3.5.2      | Not released       |
+| 3.6-dev | Development     | 3.6-dev2   | Not released       |
+
+The LTS versions 2.6, 2.8, 3.0, 3.2, and 3.4 come with HAProxy Language Support itself.
+
+**3.6-dev** is a snapshot of the release named above, not the live development branch. Keywords added later are unknown until this extension is updated.
+
+## Usage
+
+Install this extension. VS Code installs HAProxy Language Support with it. Then pick a version in one of these ways:
+
+- Click the HAProxy version in the status bar, or run **HAProxy: Select Version**.
+- Set `haproxy.version` to a version from the table, such as `3.5` or `3.6-dev`. For HAProxy Enterprise, also set `haproxy.edition` to `hapee`.
+- Assign versions to files:
+
+```json
+{
+  "files.associations": {
+    "**/lab/*.cfg": "haproxy-3.6-dev",
+    "**/legacy/*.cfg": "haproxy-2.4"
+  }
+}
+```
+
+Completion, hover, diagnostics, formatting, navigation, and highlighting then follow the selected version. They are documented in [HAProxy Language Support](https://github.com/Exymat/haproxy-vscode#readme).
+
+Diagnostics do not replace `haproxy -c`. Check configurations with your own binary before you deploy them.
+
+## Development
+
+Clone the repositories side by side:
+
+```
+parent/
+  haproxy-extra-versions/
+  haproxy-vscode/          # core extension, required by the tests
+  haproxy-schema/          # generator, required to rebuild artifacts
+  haproxy_git/             # HAProxy sources, required to rebuild artifacts
+```
+
+```bash
+npm ci
+npm run test:unit        # manifest, artifacts, highlighting, and version-specific keywords
+npm run test:host        # both extensions in a real VS Code
+npm run test:host:vsix   # the same with both packaged and installed
+```
+
+Files in `schemas/` and `syntaxes/` are generated. To rebuild them, then update the languages and grammars in `package.json`:
+
+```bash
+npm run generate -- 3.5  # or without a version for all of them
+npm run sync:manifest
+```
+
+To add a version, add it to `haproxy_schema/versions.py` in haproxy-schema and to `haproxyVersionPack.versions` in `package.json`, then run the same commands.
+
+### Releasing
+
+Releases work as in haproxy-vscode. Update `CHANGELOG.md`, set the new `version` in `package.json`, and push the commit to `main`. The **Tag release** workflow then tests it, packages one VSIX, tags the commit, and publishes that VSIX to the Visual Studio Marketplace and Open VSX.
+
+The last test installs the VSIX with the published HAProxy Language Support. When this extension needs a change in the core, release the core first.
+
+## License
+
+[MIT](LICENSE). See [NOTICE](NOTICE) for the origin of the generated files.

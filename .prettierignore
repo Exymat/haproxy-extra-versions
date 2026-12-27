@@ -1,0 +1,7 @@
+out/
+coverage/
+node_modules/
+schemas/
+syntaxes/
+package-lock.json
+*.vsix
