@@ -15707,7 +15707,7 @@
     },
     "filter-config": {
       "argument_model": {
-        "max_args": 5,
+        "max_args": null,
         "min_args": 1,
         "slots": [
           {
@@ -15742,7 +15742,7 @@
             "enum": [],
             "optional": true,
             "value_kind": "generic",
-            "variadic": false
+            "variadic": true
           }
         ]
       },
@@ -15795,7 +15795,7 @@
       "variants": [
         {
           "argument_model": {
-            "max_args": 5,
+            "max_args": null,
             "min_args": 1,
             "slots": [
               {
@@ -15830,7 +15830,7 @@
                 "enum": [],
                 "optional": true,
                 "value_kind": "generic",
-                "variadic": false
+                "variadic": true
               }
             ]
           },
@@ -16106,8 +16106,8 @@
     },
     "filter-sequence": {
       "argument_model": {
-        "max_args": 7,
-        "min_args": 4,
+        "max_args": null,
+        "min_args": 2,
         "slots": [
           {
             "enum": [
@@ -16123,41 +16123,7 @@
             "enum": [],
             "optional": false,
             "value_kind": "generic",
-            "variadic": false
-          },
-          {
-            "enum": [
-              "before"
-            ],
-            "optional": false,
-            "value_kind": "enum",
-            "variadic": false
-          },
-          {
-            "enum": [],
-            "optional": false,
-            "value_kind": "generic",
-            "variadic": false
-          },
-          {
-            "enum": [],
-            "optional": true,
-            "value_kind": "generic",
-            "variadic": false
-          },
-          {
-            "enum": [
-              "after"
-            ],
-            "optional": true,
-            "value_kind": "enum",
-            "variadic": false
-          },
-          {
-            "enum": [],
-            "optional": true,
-            "value_kind": "generic",
-            "variadic": false
+            "variadic": true
           }
         ]
       },
@@ -16195,8 +16161,8 @@
       "variants": [
         {
           "argument_model": {
-            "max_args": 7,
-            "min_args": 4,
+            "max_args": null,
+            "min_args": 2,
             "slots": [
               {
                 "enum": [
@@ -16212,41 +16178,7 @@
                 "enum": [],
                 "optional": false,
                 "value_kind": "generic",
-                "variadic": false
-              },
-              {
-                "enum": [
-                  "before"
-                ],
-                "optional": false,
-                "value_kind": "enum",
-                "variadic": false
-              },
-              {
-                "enum": [],
-                "optional": false,
-                "value_kind": "generic",
-                "variadic": false
-              },
-              {
-                "enum": [],
-                "optional": true,
-                "value_kind": "generic",
-                "variadic": false
-              },
-              {
-                "enum": [
-                  "after"
-                ],
-                "optional": true,
-                "value_kind": "enum",
-                "variadic": false
-              },
-              {
-                "enum": [],
-                "optional": true,
-                "value_kind": "generic",
-                "variadic": false
+                "variadic": true
               }
             ]
           },
@@ -93081,7 +93013,10 @@
       "listen"
     ],
     "runtime_mode_context_values": [
+      "haterm",
       "http",
+      "log",
+      "spop",
       "tcp"
     ],
     "runtime_modes": [

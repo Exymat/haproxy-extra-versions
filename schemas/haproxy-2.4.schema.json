@@ -40576,6 +40576,21 @@
   },
   "logformat_slots": [
     {
+      "directive": "log-format",
+      "kind": "line_tail",
+      "skip": 0
+    },
+    {
+      "directive": "log-format-sd",
+      "kind": "line_tail",
+      "skip": 0
+    },
+    {
+      "directive": "unique-id-format",
+      "kind": "line_tail",
+      "skip": 0
+    },
+    {
       "kind": "prefix",
       "prefix": "body-lf",
       "skip": 0

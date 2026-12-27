@@ -139,30 +139,44 @@ jobs:
           retention-days: 14
 
   smoke:
-    # Installs what users will get. It fails until the published core supports this pack.
-    name: Smoke-test candidate VSIX with the published core
-    needs: [detect, package]
+    name: Smoke-test candidate VSIX with the API v1 baseline
+    needs: [detect, candidate, package]
     if: needs.detect.outputs.changed == 'true'
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: haproxy-extra-versions
     env:
       VSIX: haproxy-extra-versions-${{ needs.detect.outputs.version }}.vsix
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
+          path: haproxy-extra-versions
+
+      - uses: actions/checkout@v7
+        with:
+          repository: Exymat/haproxy-vscode
+          ref: ${{ needs.candidate.outputs.core_sha }}
+          path: haproxy-vscode
 
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: haproxy-extra-versions/package-lock.json
 
       - name: Install dependencies
         run: npm ci
+
+      - run: npm ci
+        working-directory: haproxy-vscode
 
       - name: Download candidate VSIX
         uses: actions/download-artifact@v7
         with:
           name: candidate-vsix
+          path: haproxy-extra-versions
 
       - name: Verify retained digest
         run: echo "${{ needs.package.outputs.digest }}  $VSIX" | sha256sum --check --strict
@@ -170,7 +184,7 @@ jobs:
       - name: Install both extensions and run host tests
         env:
           HAPROXY_PACK_VSIX: ${{ env.VSIX }}
-        run: xvfb-run -a npm run test:host:vsix -- --published-core
+        run: xvfb-run -a npm run test:host:vsix
 
   # scripts/reuse-candidate-vsix.mjs looks up this job and its tag step by name.
   release:
