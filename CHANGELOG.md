@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.3
+## 0.1.4
 
 - Regenerated Community and Enterprise schemas, language data and grammars for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev. Predefined ACLs such as `HTTP_1.0` resolve, `cache` and `resolvers` names are checked, and grammar `mode` values follow each schema.
 - Pack language IDs use the same editor defaults as HAProxy Language Support: tokenization line length, semantic highlighting, and LF line endings.
