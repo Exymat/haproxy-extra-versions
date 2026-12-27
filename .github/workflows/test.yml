@@ -42,3 +42,9 @@ jobs:
       - run: npm run compile && npm run verify:package
       - run: xvfb-run -a npm run test:host
       - run: xvfb-run -a npm run test:host:vsix
+      - run: xvfb-run -a npm run test:host
+        env:
+          HAPROXY_VSCODE_VERSION: minimum
+      - run: xvfb-run -a npm run test:host:vsix
+        env:
+          HAPROXY_VSCODE_VERSION: minimum

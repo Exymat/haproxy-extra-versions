@@ -29,8 +29,8 @@
     "url": "https://github.com/Exymat"
   },
   "engines": {
-    "node": ">=24",
-    "vscode": "^1.128.0"
+    "node": ">=18.15.0",
+    "vscode": "^1.85.0"
   },
   "extensionKind": [
     "workspace"
@@ -300,7 +300,7 @@
     "@eslint/js": "^10.0.1",
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.12",
-    "@types/vscode": "^1.128.0",
+    "@types/vscode": "1.85.0",
     "@vitest/coverage-v8": "^5.1.2",
     "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
@@ -308,12 +308,15 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
-    "mocha": "^12.0.3",
+    "mocha": "10.8.2",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.0.0",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.4.1"
+  },
+  "overrides": {
+    "serialize-javascript": "^7.1.4"
   }
 }

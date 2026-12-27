@@ -7,7 +7,10 @@ export async function run(): Promise<void> {
   if (!suite) {
     throw new Error("HAPROXY_HOST_SUITE is not set");
   }
-  const mocha = new Mocha({ ui: "bdd", timeout: 60000 });
+  const mocha = new Mocha({
+    ui: "bdd",
+    timeout: Number(process.env.HAPROXY_HOST_TIMEOUT ?? 60000),
+  });
   mocha.addFile(path.join(__dirname, `${suite}.test.js`));
   await new Promise<void>((resolve, reject) => {
     mocha.run((failures) => {

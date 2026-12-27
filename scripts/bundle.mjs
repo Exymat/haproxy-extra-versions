@@ -10,7 +10,7 @@ await esbuild.build({
   outfile: join(root, "out/extension.js"),
   platform: "node",
   format: "cjs",
-  target: "es2024",
+  target: "node16",
   external: ["vscode"],
   sourcemap: true,
   logLevel: "info",

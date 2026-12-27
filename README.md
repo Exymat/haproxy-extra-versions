@@ -64,6 +64,7 @@ npm ci
 npm run test:unit        # manifest, artifacts, highlighting, and version-specific keywords
 npm run test:host        # both extensions in a real VS Code
 npm run test:host:vsix   # the same with both packaged and installed
+# Set HAPROXY_VSCODE_VERSION=minimum to run host tests on the engines.vscode floor.
 ```
 
 Files in `schemas/` and `syntaxes/` are generated. To rebuild them, then update the languages and grammars in `package.json`:

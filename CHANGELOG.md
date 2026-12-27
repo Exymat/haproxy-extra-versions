@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Minimum VS Code 1.85** — lowered the extension engine requirement from 1.128 to match HAProxy Language Support.
+
 ## 0.1.1
 
 - Smaller extension icon, to fit the Visual Studio Marketplace size limit.

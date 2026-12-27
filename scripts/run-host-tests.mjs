@@ -20,6 +20,7 @@ import {
 } from "@vscode/test-electron";
 
 import { coreRoot, readManifest, root } from "./lib/pack.mjs";
+import { resolveVscodeTestVersion } from "./lib/vscode-test-version.mjs";
 
 const CORE_ID = "Exymat.haproxy-config";
 const PACK_ID = "Exymat.haproxy-extra-versions";
@@ -134,7 +135,9 @@ if (publishedCore && !vsix) {
 if (!publishedCore && !existsSync(join(coreRoot, "package.json"))) {
   throw new Error(`The core extension was not found in ${coreRoot}. Set HAPROXY_CORE_DIR.`);
 }
+const vscodeVersion = resolveVscodeTestVersion(root);
 const vscodeExecutablePath = await downloadAndUnzipVSCode({
+  ...(vscodeVersion ? { version: vscodeVersion } : {}),
   cachePath: process.env.VSCODE_TEST_CACHE ?? join(publishedCore ? root : coreRoot, ".vscode-test"),
 });
 
