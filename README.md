@@ -30,8 +30,8 @@ The LTS versions 2.6, 2.8, 3.0, 3.2, and 3.4 come with HAProxy Language Support 
 
 Install this extension. VS Code installs HAProxy Language Support with it. Then pick a version in one of these ways:
 
-- Click the HAProxy version in the status bar, or run **HAProxy: Select Version**.
-- Set `haproxy.version` to a version from the table, such as `3.5` or `3.6-dev`. For HAProxy Enterprise, also set `haproxy.edition` to `hapee`.
+- Click **HAProxy 3.5**, **HAProxy 3.3 HAPEE**, or the matching status-bar label while a HAProxy file is active, or run **HAProxy: Select HAProxy Version and Edition**.
+- Set `haproxy.version` to a version from the table, such as `3.5` or `3.6-dev`. For HAProxy Enterprise, also set `haproxy.edition` to `hapee`. If HAPEE is unavailable for that release, the editor uses the community schema and the status bar shows **HAProxy 3.5 Community**.
 - Assign versions to files:
 
 ```json
