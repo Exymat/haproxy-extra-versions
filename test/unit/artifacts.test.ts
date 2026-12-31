@@ -35,6 +35,24 @@ describe("artifacts", () => {
     );
   });
 
+  it.each(versions)("%s includes named sample contexts and typed reference arguments", (id) => {
+    const { schema } = loadBundle(id);
+    expect(schema.semantic_groups).toHaveProperty(
+      "sample_checkpoints",
+      expect.arrayContaining(["FE_HRQ_HDR", "BE_HRS_HDR"]),
+    );
+    expect(schema.symbols).toMatchObject({
+      sample_fetch_references: {
+        fe_conn: { proxy_capability: "frontend" },
+        nbsrv: { proxy_capability: "backend" },
+        srv_is_up: { qualification: "backend/server" },
+      },
+      sample_converter_references: {
+        table_http_req_rate: { argument_index: 0, qualification: "peers/table" },
+      },
+    });
+  });
+
   it.each(versions)("%s accepts a common configuration", (id) => {
     expect(diagnosticsFor(id, fixture("common.cfg"))).toEqual([]);
   });
