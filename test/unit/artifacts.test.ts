@@ -53,8 +53,14 @@ describe("artifacts", () => {
     });
   });
 
-  it.each(versions)("%s supplies API 2 action models and typed directive values", (id) => {
-    const { schema } = loadBundle(id);
+  it.each(versions)("%s restores API 3 keyword variants and typed action models", (id) => {
+    const { schema, languageData } = loadBundle(id);
+    const timeout = languageData.keywords["timeout client"];
+    expect(timeout.description).toBeTruthy();
+    expect(timeout.variants?.[0].description).toBe(timeout.description);
+    expect(schema.keywords["timeout client"].variants?.[0].argument_model).toEqual(
+      schema.keywords["timeout client"].argument_model,
+    );
     const actions = schema.validation_rules.action_arguments;
     expect(actions?.["set-header"]?.slots.map((slot) => slot.value_kind)).toEqual([
       "header-name",

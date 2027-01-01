@@ -55,7 +55,7 @@
   ],
   "main": "./out/extension.js",
   "haproxyVersionPack": {
-    "apiVersion": 2,
+    "apiVersion": 3,
     "versions": [
       "2.4",
       "2.5",

@@ -40,6 +40,7 @@ function build(id) {
     process.exit(1);
   }
   const outputs = [
+    "--compact",
     ...["--dkall", dkall],
     ...["--out", join(root, "schemas", `haproxy-${id}.schema.json`)],
     ...["--language-data-out", join(root, "schemas", `haproxy-${id}.language.json`)],

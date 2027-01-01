@@ -35,11 +35,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: haproxy-extra-versions
-      # API v2 requires the new argument kinds. Capture the tested commit for the release job.
+      # API v3 expands compact keyword variants. Capture the tested commit for the release job.
       - uses: actions/checkout@v7
         id: core
         with:
-          ref: ${{ (github.event_name == 'schedule' || inputs.core_head) && 'main' || vars.HAPROXY_CORE_API_V2_SHA || 'main' }}
+          ref: ${{ (github.event_name == 'schedule' || inputs.core_head) && 'main' || vars.HAPROXY_CORE_API_V3_SHA || 'main' }}
           repository: Exymat/haproxy-vscode
           path: haproxy-vscode
       - uses: actions/setup-node@v7

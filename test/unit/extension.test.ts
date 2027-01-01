@@ -90,7 +90,7 @@ describe("activation with the real core", () => {
 
 describe("activation without a compatible core", () => {
   it.each([
-    ["offers API 1", () => install(() => ({ apiVersion: 1, registerVersionPack: vi.fn() }))],
+    ["offers API 2", () => install(() => ({ apiVersion: 2, registerVersionPack: vi.fn() }))],
     ["returns no API", () => install(() => undefined)],
     ["is missing", () => mock.setMockExtensions([])],
   ])("asks for an update when the core %s", async (_label, setup) => {
