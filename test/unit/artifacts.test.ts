@@ -53,6 +53,17 @@ describe("artifacts", () => {
     });
   });
 
+  it.each(versions)("%s supplies API 2 action models and typed directive values", (id) => {
+    const { schema } = loadBundle(id);
+    const actions = schema.validation_rules.action_arguments;
+    expect(actions?.["set-header"]?.slots.map((slot) => slot.value_kind)).toEqual([
+      "header-name",
+      "log-format",
+    ]);
+    expect(actions?.["set-var"]?.parenthesized?.value_kind).toBe("variable-name");
+    expect(schema.keywords["timeout client"].argument_model?.slots[0].value_kind).toBe("duration");
+  });
+
   it.each(versions)("%s accepts a common configuration", (id) => {
     expect(diagnosticsFor(id, fixture("common.cfg"))).toEqual([]);
   });

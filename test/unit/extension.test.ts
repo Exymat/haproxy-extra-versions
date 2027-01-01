@@ -66,17 +66,17 @@ describe("activation with the real core", () => {
     expect(mock.window.showErrorMessage).not.toHaveBeenCalled();
 
     context.subscriptions.forEach((entry) => entry.dispose());
-    // 0.26.0 drops a pack when its registration is disposed. Later cores keep a
-    // discovered pack registered while the extension remains installed.
-    const remaining = availableVersions();
-    expect(remaining).toEqual(remaining.includes("3.5") ? ALL_VERSIONS : LTS);
+    expect(availableVersions()).toEqual(ALL_VERSIONS);
   });
 
   it("shows one error and adds nothing when the pack targets another API", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const newer = {
       ...manifest,
-      haproxyVersionPack: { ...manifest.haproxyVersionPack, apiVersion: 2 },
+      haproxyVersionPack: {
+        ...manifest.haproxyVersionPack,
+        apiVersion: manifest.haproxyVersionPack.apiVersion + 1,
+      },
     };
     install(realCore, newer);
     await activate(packContext(newer) as unknown as ExtensionContext);
@@ -90,6 +90,7 @@ describe("activation with the real core", () => {
 
 describe("activation without a compatible core", () => {
   it.each([
+    ["offers API 1", () => install(() => ({ apiVersion: 1, registerVersionPack: vi.fn() }))],
     ["returns no API", () => install(() => undefined)],
     ["is missing", () => mock.setMockExtensions([])],
   ])("asks for an update when the core %s", async (_label, setup) => {

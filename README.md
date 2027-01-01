@@ -79,9 +79,9 @@ To add a version, add it to `haproxy_schema/versions.py` in haproxy-schema and t
 
 Releases work as in haproxy-vscode. Update `CHANGELOG.md`, set the new `version` in `package.json`, and push the commit to `main`. The **Tag release** workflow then tests it, packages one VSIX, tags the commit, and publishes that VSIX to the Visual Studio Marketplace and Open VSX.
 
-The release checks build HAProxy Language Support from a pinned 0.26.0 commit, the first release with version pack API 1. The final smoke test installs that build and the exact candidate VSIX in an isolated profile. Marketplace approval of the next core release can proceed in parallel. VS Code still installs HAProxy Language Support as a runtime dependency.
+Extra Versions requires HAProxy Language Support with version pack API 2. Install the updated core first. Older cores cannot load the argument types introduced by haproxy-schema 1.2.0.
 
-Push either extension first. To change the compatibility baseline, update the core commit in `.github/workflows/test.yml` and verify the pack API and host tests. The release workflow reuses that commit for the candidate smoke test. Keep new, incompatible schema requirements behind a new pack API version.
+The release checks use the core commit specified by the repository variable `HAPROXY_CORE_API_V2_SHA`, falling back to `main` until the first compatible commit is pinned. The candidate VSIX smoke test reuses the exact commit tested by CI. Scheduled runs also check the head of core development.
 
 The weekly job also installs the public Marketplace build as a separate compatibility check. To run it locally, use `npm run test:host:vsix -- --published-core`.
 

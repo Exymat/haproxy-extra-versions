@@ -35,11 +35,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: haproxy-extra-versions
-      # API v1 baseline (0.26.0). Scheduled and manual runs track core development separately.
+      # API v2 requires the new argument kinds. Capture the tested commit for the release job.
       - uses: actions/checkout@v7
         id: core
         with:
-          ref: ${{ (github.event_name == 'schedule' || inputs.core_head) && 'main' || '9cac895765a6202c86f8e72da3b7c5c7dbcbeaea' }}
+          ref: ${{ (github.event_name == 'schedule' || inputs.core_head) && 'main' || vars.HAPROXY_CORE_API_V2_SHA || 'main' }}
           repository: Exymat/haproxy-vscode
           path: haproxy-vscode
       - uses: actions/setup-node@v7
@@ -53,8 +53,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run test:coverage
-      - name: Check editor regressions against the latest core
-        if: github.event_name == 'schedule' || inputs.core_head
+      - name: Check editor regressions against core
         run: npm run test:compat
       - run: npm run compile && npm run verify:package
       - run: xvfb-run -a npm run test:host

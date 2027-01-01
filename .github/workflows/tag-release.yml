@@ -139,7 +139,7 @@ jobs:
           retention-days: 14
 
   smoke:
-    name: Smoke-test candidate VSIX with the API v1 baseline
+    name: Smoke-test candidate VSIX with the tested API v2 core
     needs: [detect, candidate, package]
     if: needs.detect.outputs.changed == 'true'
     runs-on: ubuntu-latest
