@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6
+
+- Regenerated Community and Enterprise schemas, language data and grammars for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev in the compact artifact format used by HAProxy Language Support 0.27.2.
+- The profiles include keyword lifecycle metadata. For example, the editor can warn about `bind-process` in 2.5 and report its removal in 2.7.
+- Activation requires pack API version 3 from HAProxy Language Support 0.27.2 or later. Install the core update first. An older core cannot load this pack.
+
 ## 0.1.5
 
 - Regenerated Community and Enterprise schemas for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev. The pack now includes sample checkpoints, typed directive values, action argument models, and fetch or converter argument counts, so HAProxy Language Support 0.27.1 can check those releases the same way as the built-in LTS set.

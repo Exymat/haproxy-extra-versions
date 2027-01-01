@@ -47,6 +47,8 @@ Completion, hover, diagnostics, formatting, navigation, and highlighting then fo
 
 Diagnostics do not replace `haproxy -c`. Check configurations with your own binary before you deploy them.
 
+The profiles include keyword lifecycle metadata for HAProxy Language Support. For example, the editor can warn about `bind-process` in 2.5 and report its removal in 2.7. The metadata uses the existing version pack API 3.
+
 ## Development
 
 Clone the repositories side by side:

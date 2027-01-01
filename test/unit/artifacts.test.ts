@@ -70,6 +70,40 @@ describe("artifacts", () => {
     expect(schema.keywords["timeout client"].argument_model?.slots[0].value_kind).toBe("duration");
   });
 
+  it.each(versions)("%s loads lifecycle metadata and reports removed directives", (id) => {
+    const { schema } = loadBundle(id);
+    const keywords = schema.validation_rules.lifecycle?.keywords;
+    expect(keywords?.["bind-process"]).toMatchObject({
+      deprecated_since: "2.5",
+      removed_since: "2.7",
+    });
+    expect(keywords?.clitimeout.replacement).toEqual({
+      keyword: "timeout client",
+      preserve_arguments: true,
+    });
+    expect(diagnosticsFor(id, "defaults\n    clitimeout 10s\n")).toContain("L2 removed-keyword");
+  });
+
+  it.each(["2.4", "2.4r1", "2.5", "2.5r1", "2.7", "2.7r1"])(
+    "%s applies the bind-process transition in the selected edition",
+    (id) => {
+      const onDirective = diagnosticsFor(id, "frontend web\n    bind-process 1").filter((entry) =>
+        entry.startsWith("L2 "),
+      );
+      if (id.startsWith("2.4")) expect(onDirective).toEqual([]);
+      if (id.startsWith("2.5")) expect(onDirective).toEqual(["L2 deprecated-keyword"]);
+      if (id.startsWith("2.7")) expect(onDirective).toEqual(["L2 removed-keyword"]);
+    },
+  );
+
+  it.each(["3.3", "3.3r1"])("%s requires the experimental flag for shm-stats-file", (id) => {
+    const directive = "    shm-stats-file /tmp/haproxy-stats";
+    expect(diagnosticsFor(id, "global\n" + directive)).toContain("L2 experimental-keyword");
+    expect(
+      diagnosticsFor(id, "global\n    expose-experimental-directives\n" + directive),
+    ).not.toContain("L3 experimental-keyword");
+  });
+
   it.each(versions)("%s accepts a common configuration", (id) => {
     expect(diagnosticsFor(id, fixture("common.cfg"))).toEqual([]);
   });
