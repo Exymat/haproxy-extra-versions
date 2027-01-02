@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.9
+
+- Regenerated Community and Enterprise schemas for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev.
+- The profiles record that `no option` and `default option` are unsupported for health-check selectors, including quoted names such as `option "httpchk"`.
+- `server` and `server-template` rules now require a nonzero `agent-port` or check `port` for `agent-check`, including values inherited from `default-server`.
+- These checks need HAProxy Language Support 0.27.6. The pack still uses version pack API 3. Install the core update first.
+
 ## 0.1.8
 
 - Regenerated Community and Enterprise schemas for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev. The profiles include health-check activation and inherited `default-server` metadata, including the unused-rule change in HAProxy 3.4 and later.
