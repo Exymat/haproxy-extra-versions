@@ -1,6 +1,10 @@
+import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
+import { computeDiagnostics } from "@core/diagnostics";
+import { normalizeSchemaData } from "@core/schema/contract";
+import { createDocument } from "@core-test/helpers/document";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { artifactFiles, root } from "../../scripts/lib/pack.mjs";
@@ -126,5 +130,36 @@ describe("artifacts", () => {
     expect(Object.keys(community).filter((name) => !(name in enterprise))).toEqual([]);
     expect(enterprise["module-load"]).toBeDefined();
     expect(community["module-load"]).toBeUndefined();
+  });
+
+  it.each(versions)("%s loads send and expect argument grammars", (id) => {
+    const grammars = loadBundle(id).schema.validation_rules.argument_grammars;
+    expect(Object.keys(grammars ?? {}).sort()).toEqual(["http-check expect", "http-check send"]);
+    expect(
+      diagnosticsFor(
+        id,
+        "defaults\n  option httpchk\nbackend b\n  http-check send hdr Host api hdr Accept",
+      ),
+    ).toContain("L4 missing-argument");
+  });
+
+  it("falls back when an older pack profile has no argument grammars", () => {
+    const raw = JSON.parse(
+      execFileSync("git", ["show", "HEAD:schemas/haproxy-3.5.schema.json"], {
+        cwd: root,
+        encoding: "utf8",
+      }),
+    ) as unknown;
+    const legacy = normalizeSchemaData(raw);
+    expect(legacy.validation_rules.argument_grammars).toBeUndefined();
+    const { languageData } = loadBundle("3.5");
+    const codes = computeDiagnostics(
+      createDocument(
+        "defaults\n  option httpchk\nbackend b\n  http-check send hdr Host api hdr Accept",
+      ),
+      legacy,
+      { languageData, unusedSymbols: false },
+    ).map((diagnostic) => diagnostic.code);
+    expect(codes).not.toContain("missing-argument");
   });
 });
