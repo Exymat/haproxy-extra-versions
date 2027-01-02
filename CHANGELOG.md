@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.10
 
 - Regenerated Community and Enterprise schemas for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev. The profiles include structured `http-check send` and `http-check expect` argument grammars.
-- These checks need the matching HAProxy Language Support update. The pack still uses version pack API 3. Install the core update first.
+- These checks need HAProxy Language Support 0.27.7. The pack still uses version pack API 3. Install the core update first.
 
 ## 0.1.9
 
