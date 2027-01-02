@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.8
+
+- Regenerated Community and Enterprise schemas for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev. The profiles include health-check activation and inherited `default-server` metadata, including the unused-rule change in HAProxy 3.4 and later.
+- The same profiles include same-line option rules for `cookie`, `server` and `server-template`.
+- `track` now takes one argument, including a qualified server reference. The corresponding Enterprise grammars are updated.
+- These checks need HAProxy Language Support 0.27.5. The pack still uses version pack API 3. Install the core update first.
+
 ## 0.1.7
 
 - Regenerated Community and Enterprise schemas and grammars for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev.
