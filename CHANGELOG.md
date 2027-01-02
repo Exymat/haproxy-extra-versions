@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Regenerated Community and Enterprise schemas for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev. The profiles include structured `http-check send` and `http-check expect` argument grammars.
+- These checks need the matching HAProxy Language Support update. The pack still uses version pack API 3. Install the core update first.
+
 ## 0.1.8
 
 - Regenerated Community and Enterprise schemas for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev. The profiles include health-check activation and inherited `default-server` metadata, including the unused-rule change in HAProxy 3.4 and later.

@@ -127,4 +127,36 @@ describe("HAProxy Extra Versions with the core extension", () => {
     await selectVersion("3.5");
     assert.deepStrictEqual(await publishedDiagnostics(fixture("http-hardening.cfg"), "3.5"), []);
   });
+
+  it("agrees on a repeated pack header across completion, hover, diagnostics and signature help", async () => {
+    await selectVersion("3.5");
+    const incomplete =
+      "defaults\n  option httpchk\nbackend b\n    http-check send hdr Host api hdr Accept\n";
+    assert.ok(
+      (await publishedDiagnostics(incomplete, "3.5")).some((entry) =>
+        entry.includes("missing-argument"),
+      ),
+    );
+    const document = await openConfig(incomplete, "3.5");
+    const line = 3;
+    const text = incomplete.split("\n")[line];
+    const labels = await completionLabels(document, new vscode.Position(line, text.length));
+    assert.ok(Array.isArray(labels));
+    const hover = await hoverText(document, new vscode.Position(line, text.lastIndexOf("hdr")));
+    assert.match(hover, /hdr/);
+    const signature = await vscode.commands.executeCommand<vscode.SignatureHelp>(
+      "vscode.executeSignatureHelpProvider",
+      document.uri,
+      new vscode.Position(line, text.length),
+    );
+    assert.ok(signature && signature.signatures.length > 0);
+    assert.ok(signature.activeParameter >= 0);
+    assert.ok(signature.activeParameter < signature.signatures[0].parameters.length);
+    assert.deepStrictEqual(
+      (await publishedDiagnostics(`${incomplete.trimEnd()} application/json\n`, "3.5")).filter(
+        (entry) => entry.includes("missing-argument"),
+      ),
+      [],
+    );
+  });
 });
