@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7
+
+- Regenerated Community and Enterprise schemas and grammars for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev.
+- The profiles accept valid forms such as `chroot /var/empty`, `default-path current`, `redirect location /`, and `server … usesrc localhost:16000`.
+- Comma-separated arguments such as `init-addr libc,none` and `resolve-opts allow-dup-ip,ignore-weight` are described for each release. Named TLS verification errors and the `bind … shards` range and aliases are included where that release supports them.
+- These checks need HAProxy Language Support 0.27.3. The pack still uses version pack API 3. Install the core update first.
+
 ## 0.1.6
 
 - Regenerated Community and Enterprise schemas, language data and grammars for 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5 and 3.6-dev in the compact artifact format used by HAProxy Language Support 0.27.2.
