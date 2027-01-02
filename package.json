@@ -2,7 +2,7 @@
   "name": "haproxy-extra-versions",
   "displayName": "HAProxy Extra Versions",
   "description": "Adds HAProxy releases outside the current LTS set to HAProxy Language Support: odd stable releases, the development branch, and end-of-life versions since 2.4, with matching HAProxy Enterprise (HAPEE) editions.",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "publisher": "Exymat",
   "icon": "icon.png",
   "license": "MIT",
