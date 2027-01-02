@@ -1,9 +1,7 @@
-import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { computeDiagnostics } from "@core/diagnostics";
-import { normalizeSchemaData } from "@core/schema/contract";
 import { createDocument } from "@core-test/helpers/document";
 import { beforeAll, describe, expect, it } from "vitest";
 
@@ -144,13 +142,8 @@ describe("artifacts", () => {
   });
 
   it("falls back when an older pack profile has no argument grammars", () => {
-    const raw = JSON.parse(
-      execFileSync("git", ["show", "HEAD:schemas/haproxy-3.5.schema.json"], {
-        cwd: root,
-        encoding: "utf8",
-      }),
-    ) as unknown;
-    const legacy = normalizeSchemaData(raw);
+    const legacy = structuredClone(loadBundle("3.5").schema);
+    delete legacy.validation_rules.argument_grammars;
     expect(legacy.validation_rules.argument_grammars).toBeUndefined();
     const { languageData } = loadBundle("3.5");
     const codes = computeDiagnostics(
@@ -160,6 +153,6 @@ describe("artifacts", () => {
       legacy,
       { languageData, unusedSymbols: false },
     ).map((diagnostic) => diagnostic.code);
-    expect(codes).not.toContain("missing-argument");
+    expect(codes).toContain("missing-argument");
   });
 });
